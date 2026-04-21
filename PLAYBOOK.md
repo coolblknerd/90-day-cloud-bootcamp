@@ -1,5 +1,6 @@
 # Cloud Engineering Breakin Playbook
-### 12-Week Self-Paced Program | Beginner to Job-Ready
+
+## 12-Week Self-Paced Program | Beginner to Job-Ready
 
 ---
 
@@ -10,6 +11,7 @@ You have touched code before. You've run a few commands in a terminal. Maybe you
 This playbook closes that gap — not by loading you with theory, but by building three real projects that compound on each other, ending with a portfolio that shows employers you can ship and operate real infrastructure.
 
 **What you will be able to do at the end:**
+
 - Deploy and operate cloud infrastructure using code
 - Administer Linux systems confidently
 - Build production-style application stacks with containers, reverse proxies, and monitoring
@@ -20,7 +22,7 @@ This playbook closes that gap — not by loading you with theory, but by buildin
 ## Program Structure
 
 | Phase | Weeks | Focus |
-|-------|-------|-------|
+| ----- | ----- | ----- |
 | Phase 1: Foundations | 1–4 | Linux, networking, scripting, local environment |
 | Phase 2: Cloud Infrastructure | 5–8 | AWS, Terraform, IaC, VPC design |
 | Phase 3: Production Systems | 9–12 | Docker, NGINX, Prometheus, Grafana, portfolio |
@@ -28,6 +30,7 @@ This playbook closes that gap — not by loading you with theory, but by buildin
 **Time commitment:** 10–15 hours/week. More is better, but consistency beats intensity.
 
 **Tools you'll need:**
+
 - A laptop (Mac, Linux, or Windows with WSL2)
 - An AWS account (free tier covers most of this; budget ~$10–20 total)
 - A GitHub account
@@ -36,6 +39,7 @@ This playbook closes that gap — not by loading you with theory, but by buildin
 ---
 
 ## Phase 1: Foundations (Weeks 1–4)
+
 ### Project 1: Local Multi-Node Lab with Vagrant
 
 **The idea:** Before touching the cloud, you need to be comfortable with the environment the cloud runs on — Linux. You'll build a local multi-node lab using Vagrant and VirtualBox, simulating a real multi-server environment on your own machine.
@@ -47,6 +51,7 @@ This playbook closes that gap — not by loading you with theory, but by buildin
 ### Week 1: Linux Fundamentals + Lab Setup
 
 **Objectives:**
+
 - Install Vagrant and VirtualBox
 - Provision your first VM via a `Vagrantfile`
 - Navigate the Linux filesystem with confidence
@@ -54,7 +59,7 @@ This playbook closes that gap — not by loading you with theory, but by buildin
 
 **Daily practice (30–60 min each):**
 
-```
+```text
 Day 1: Install Vagrant + VirtualBox. Boot an Ubuntu 22.04 VM. SSH in.
 Day 2: Filesystem navigation — ls, cd, find, tree, pwd, absolute vs relative paths
 Day 3: File operations — cp, mv, rm, mkdir, touch, cat, less, head, tail
@@ -72,13 +77,14 @@ Day 6-7: Build your first multi-VM Vagrantfile (control node + 2 worker nodes)
 ### Week 2: Networking + Shell Scripting
 
 **Objectives:**
+
 - Understand TCP/IP, subnets, and ports (the way an engineer does, not just a student)
 - Write useful Bash scripts
 - Configure inter-VM networking
 
 **Daily practice:**
 
-```
+```text
 Day 1: Networking concepts — IP, CIDR, subnets, gateways, DNS, NAT
 Day 2: Network tools — ip addr, netstat, ss, ping, traceroute, curl, nmap
 Day 3: Configure your VMs to talk to each other. Verify with ping + curl.
@@ -98,13 +104,14 @@ Day 6-7: Build a system health script that reports CPU, memory, disk, and
 ### Week 3: Process Management, Services, and Logging
 
 **Objectives:**
+
 - Manage services with systemd
 - Understand and configure logging (journald, syslog)
 - Set up a basic NGINX web server across your lab
 
 **Daily practice:**
 
-```
+```text
 Day 1: systemd — systemctl, journalctl, service states, unit files
 Day 2: Install NGINX on worker nodes. Serve a custom HTML page on each.
 Day 3: Write a custom systemd unit file for a simple Python HTTP server
@@ -123,13 +130,14 @@ Day 6-7: SSH hardening — disable root login, enforce key-based auth,
 ### Week 4: Automation, Documentation, and Project Wrap-Up
 
 **Objectives:**
+
 - Automate full environment setup from a single command
 - Write architecture documentation
 - Draw a network diagram of your lab
 
 **Daily practice:**
 
-```
+```text
 Day 1: Refactor all provisioning into idempotent scripts (safe to re-run)
 Day 2: Create a Makefile with targets: up, down, status, provision, clean
 Day 3: Draw your network diagram (use draw.io or Excalidraw — free)
@@ -145,6 +153,7 @@ Day 6-7: Final polish — clean up commit history, tag v1.0.0, push to GitHub
 ---
 
 ## Phase 2: Cloud Infrastructure (Weeks 5–8)
+
 ### Project 2: AWS Infrastructure with Terraform
 
 **The idea:** You'll take what you learned about networking and Linux and deploy it to AWS using Terraform — the industry standard for Infrastructure as Code. By the end, you'll have a production-style VPC with public and private subnets, EC2 instances, security groups, and an application load balancer, all defined in code.
@@ -156,13 +165,14 @@ Day 6-7: Final polish — clean up commit history, tag v1.0.0, push to GitHub
 ### Week 5: AWS Core Concepts + Terraform Basics
 
 **Objectives:**
+
 - Navigate the AWS console for EC2, VPC, IAM, and S3
 - Understand the AWS shared responsibility model
 - Write basic Terraform to provision resources
 
 **Daily practice:**
 
-```
+```text
 Day 1: AWS account setup — MFA, billing alerts, IAM user (never use root)
 Day 2: VPC deep dive — subnets, route tables, internet gateways, NAT gateways
 Day 3: EC2 — instance types, AMIs, key pairs, security groups, user data
@@ -181,13 +191,14 @@ Day 6-7: Provision a VPC with one public subnet, an internet gateway,
 ### Week 6: Production VPC Design
 
 **Objectives:**
+
 - Design a multi-tier VPC architecture (public + private subnets across AZs)
 - Implement security groups with least-privilege rules
 - Store Terraform state remotely in S3
 
 **Daily practice:**
 
-```
+```text
 Day 1: Multi-AZ VPC — 2 public + 2 private subnets across us-east-1a and 1b
 Day 2: Security groups — web tier (80/443 public), app tier (8080 from web only),
         bastion (22 from your IP only)
@@ -199,7 +210,7 @@ Day 6-7: Modules — refactor your VPC and EC2 into reusable Terraform modules
 
 **Architecture you're building:**
 
-```
+```text
 Internet
     |
 [Internet Gateway]
@@ -222,13 +233,14 @@ Internet
 ### Week 7: IAM, S3, and Application Load Balancer
 
 **Objectives:**
+
 - Write IAM policies with least privilege
 - Use S3 for application assets and logs
 - Configure an Application Load Balancer with target groups
 
 **Daily practice:**
 
-```
+```text
 Day 1: IAM — roles, policies, instance profiles (EC2 accessing S3 via IAM role)
 Day 2: S3 — buckets, versioning, lifecycle policies, bucket policies
 Day 3: EC2 user data — bootstrap a web server at launch via cloud-init
@@ -246,13 +258,14 @@ Day 6-7: Wire everything together: ALB → private EC2 instances behind NAT
 ### Week 8: Cost Management, Tagging, and Project Wrap-Up
 
 **Objectives:**
+
 - Apply consistent tagging for cost allocation
 - Set up billing alerts and budgets
 - Write the architecture documentation
 
 **Daily practice:**
 
-```
+```text
 Day 1: Tagging strategy — Environment, Project, Owner on every resource
 Day 2: AWS Cost Explorer + Budgets — set a $25/month alert
 Day 3: Review and refactor Terraform — add tagging, fix hardcoded values
@@ -268,6 +281,7 @@ Day 6-7: Final polish — terraform fmt, tflint, tag v1.0.0
 ---
 
 ## Phase 3: Production Systems (Weeks 9–12)
+
 ### Project 3: Containerized App with NGINX, Prometheus, and Grafana
 
 **The idea:** You'll deploy a real application (a simple web app) using Docker, serve it through NGINX as a reverse proxy, and monitor it with Prometheus and Grafana — all deployed on your AWS EC2 infrastructure from Phase 2. This is the stack that runs most of the internet.
@@ -279,13 +293,14 @@ Day 6-7: Final polish — terraform fmt, tflint, tag v1.0.0
 ### Week 9: Docker Fundamentals
 
 **Objectives:**
+
 - Build and run Docker containers
 - Understand images, layers, volumes, and networks
 - Write production-quality Dockerfiles
 
 **Daily practice:**
 
-```
+```text
 Day 1: Docker concepts — images, containers, registries, layers
 Day 2: Run your first containers — nginx, postgres, python app
 Day 3: Write a Dockerfile for a simple Python Flask or Node.js app
@@ -305,13 +320,14 @@ Day 6-7: Push your image to Docker Hub or AWS ECR
 ### Week 10: Docker Compose + NGINX Reverse Proxy
 
 **Objectives:**
+
 - Orchestrate multiple containers with Docker Compose
 - Configure NGINX as a reverse proxy with SSL termination
 - Understand upstream, proxy_pass, and headers
 
 **Daily practice:**
 
-```
+```text
 Day 1: Docker Compose — services, networks, depends_on, environment files
 Day 2: Compose file for your app: web app + nginx + postgres
 Day 3: NGINX reverse proxy config — proxy_pass, headers, timeouts
@@ -355,13 +371,14 @@ server {
 ### Week 11: Monitoring with Prometheus and Grafana
 
 **Objectives:**
+
 - Instrument your app with metrics
 - Configure Prometheus to scrape targets
 - Build a Grafana dashboard from scratch
 
 **Daily practice:**
 
-```
+```text
 Day 1: Prometheus concepts — metrics types, labels, scrape configs, PromQL basics
 Day 2: Add Prometheus + Node Exporter to your compose stack
 Day 3: Add cAdvisor for container metrics
@@ -404,30 +421,114 @@ services:
 
 ---
 
-### Week 12: Portfolio Website + Final Polish
+### Week 12: Portfolio Website + CI/CD + Final Polish
 
 **Objectives:**
-- Build and deploy a self-hosted portfolio website on a cloud VM
+
+- Build a Hugo static site deployed to GitHub Pages
+- Automate publishing with a GitHub Actions CI/CD pipeline
+- Understand the core concepts of continuous integration and delivery
 - Tie all three projects together with documentation
 - Prepare for technical interviews
 
+**Why Hugo + GitHub Pages:** GitHub Pages gives you a real public URL backed by a CDN, HTTPS out of the box, and zero server cost. Hugo (written in Go) builds sites in milliseconds and is used in production by large engineering orgs. The CI/CD pipeline you write here introduces a skill that appears in virtually every cloud engineering job description.
+
 **Daily practice:**
 
-```
-Day 1: Portfolio site structure — simple HTML/CSS or a minimal static
-        site generator (Hugo, Astro). No React needed.
-Day 2: Serve it from your EC2 via NGINX (add it to your compose stack)
-Day 3: Write project case studies (see template below)
-Day 4: Record a 3-5 minute demo video for each project
-Day 5: Final README polish across all repos
-Day 6: Technical interview prep — review your own architecture decisions
-Day 7: Deploy, share, apply
+```text
+Day 1: Install Hugo. Run `hugo new site portfolio`. Understand the
+        content/, layouts/, static/, and config.toml structure.
+        Pick a theme (PaperMod or Terminal are clean and fast).
+
+Day 2: Create content pages for each project using Hugo's content model.
+        Write project case studies in Markdown.
+        Preview locally with `hugo server -D`.
+
+Day 3: Configure GitHub Pages — create `yourusername.github.io` repo,
+        set source to gh-pages branch. Test with a placeholder page.
+
+Day 4: Write your GitHub Actions workflow (.github/workflows/deploy.yml)
+        that builds and publishes Hugo on every push to main.
+        Understand each step: checkout, setup-go, hugo build, deploy.
+
+Day 5: Connect a custom domain (optional but recommended).
+        Add CNAME file, configure DNS, verify HTTPS is active.
+
+Day 6: Write project case studies — architecture, decisions, lessons.
+        Record a 3–5 minute walkthrough video for each project (Loom).
+
+Day 7: Final polish — hugo build --minify, check all links,
+        tag portfolio repo v1.0.0, update all project READMEs
+        with portfolio link. Technical interview prep.
 ```
 
+**Your GitHub Actions CI/CD pipeline:**
+
+```yaml
+# .github/workflows/deploy.yml
+name: Deploy Hugo Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "latest"
+          extended: true
+
+      - name: Build
+        run: hugo --minify
+
+      - name: Deploy to GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+```
+
+**What this pipeline teaches:**
+
+- **Triggers:** `on: push` and `on: pull_request` — understand the difference between running on merge vs. on every PR
+- **Jobs and steps:** A job is a virtual machine; steps are commands that run sequentially inside it
+- **The `if` condition:** The deploy step only runs on `main` — PRs still build (so you catch broken Hugo syntax) but don't deploy
+- **`GITHUB_TOKEN`:** GitHub injects this automatically; you never store your own credentials in the workflow
+- **Build vs. deploy separation:** Build always runs. Deploy is conditional. This is the core CI/CD pattern.
+
+**Extend it — add a lint/check job:**
+
+```yaml
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose content/**/*.md
+```
+
+Running lint and build as separate jobs that the deploy job `needs` teaches job dependencies — a pattern you'll use when adding Terraform plan checks, Docker image scans, and test suites to real pipelines.
+
 **Your portfolio must include:**
+
 - A home page with your name, focus area, and links to projects
-- A dedicated page or section for each project with architecture diagram, decisions, and a live demo or video
+- A dedicated page for each project with architecture diagram, decisions, and demo video
 - Links to all GitHub repos
+- A working GitHub Actions badge in your portfolio README showing build status
 - A contact method
 
 ---
@@ -436,7 +537,7 @@ Day 7: Deploy, share, apply
 
 ### Project 1: Local Lab (`vagrant-multinode-lab`)
 
-```
+```text
 vagrant-multinode-lab/
 ├── Vagrantfile
 ├── Makefile
@@ -455,7 +556,7 @@ vagrant-multinode-lab/
 
 ### Project 2: Cloud Infrastructure (`aws-terraform-infra`)
 
-```
+```text
 aws-terraform-infra/
 ├── README.md
 ├── main.tf
@@ -482,9 +583,30 @@ aws-terraform-infra/
         └── outputs.tf
 ```
 
+### Portfolio Site (`yourusername.github.io`)
+
+```text
+yourusername.github.io/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── content/
+│   ├── _index.md
+│   └── projects/
+│       ├── vagrant-lab.md
+│       ├── aws-infra.md
+│       └── prod-stack.md
+├── static/
+│   ├── CNAME
+│   └── diagrams/
+├── themes/
+│   └── PaperMod/             # git submodule
+└── hugo.toml
+```
+
 ### Project 3: Production Stack (`production-app-stack`)
 
-```
+```text
 production-app-stack/
 ├── README.md
 ├── docker-compose.yml
@@ -539,7 +661,7 @@ Brief description of how the pieces fit together.
 ## Stack
 
 | Component | Technology | Why |
-|-----------|------------|-----|
+| --------- | ---------- | --- |
 | IaC | Terraform | Industry standard, provider-agnostic |
 | Cloud | AWS | Largest market share, rich free tier |
 | OS | Ubuntu 22.04 LTS | LTS stability, wide tooling support |
@@ -553,7 +675,7 @@ Brief description of how the pieces fit together.
 
 ### Deploy
 
-bash
+\`\`\`bash
 # Clone the repo
 git clone https://github.com/yourusername/project-name
 
@@ -564,6 +686,7 @@ cp terraform.tfvars.example terraform.tfvars
 terraform init
 terraform plan
 terraform apply
+\`\`\`
 
 
 ## Design Decisions
@@ -646,7 +769,7 @@ Recruiters and hiring managers look at commit history. Make it tell a story.
 
 **Good commit messages follow this pattern:**
 
-```
+```text
 <type>(<scope>): <short description>
 
 [optional body explaining WHY, not what]
@@ -655,7 +778,8 @@ Recruiters and hiring managers look at commit history. Make it tell a story.
 **Types:** `feat`, `fix`, `docs`, `refactor`, `chore`, `test`
 
 **Examples:**
-```
+
+```text
 feat(vpc): add private subnets across two availability zones
 
 Private subnets isolate app tier from direct internet exposure.
@@ -673,6 +797,7 @@ chore(terraform): run terraform fmt and fix variable descriptions
 ```
 
 **What to avoid:**
+
 - Single-letter commits: `a`, `fix`, `update`
 - Batch commits: "add everything"
 - Force-pushing to main after initial push
@@ -684,7 +809,7 @@ chore(terraform): run terraform fmt and fix variable descriptions
 
 ## Making Projects Stand Out to Recruiters
 
-### The things that actually matter:
+### The things that actually matter
 
 **1. A working demo link or video**
 Recruiters spend 60 seconds on a GitHub repo. A 3-minute video of you walking through a working deployment is worth more than 500 lines of perfect Terraform. Use Loom.
@@ -711,42 +836,81 @@ Not just what you did — why. A commit message that says "restrict security gro
 
 ## Portfolio Website Guide
 
-**Self-host this on your own EC2 instance — not Netlify, not GitHub Pages.** The point is to demonstrate that you can run a server.
+**Stack:** Hugo (Go static site generator) + GitHub Pages + GitHub Actions.
 
-### Technical setup:
-```
-EC2 t3.micro (or t4g.nano — ARM, cheaper)
-  └── Docker Compose
-        ├── NGINX container (serves static site + reverse proxy)
-        └── Optional: your status dashboard app
-```
+This gives you a real public URL, HTTPS for free, zero server maintenance, and — most importantly — a working CI/CD pipeline that deploys on every commit to `main`. That pipeline is itself a portfolio item.
 
-### Site structure (keep it simple):
+### Hugo site structure
 
-```
+```text
 portfolio/
-├── index.html          # Home — name, tagline, project links
-├── project-1.html      # Vagrant lab case study
-├── project-2.html      # Terraform infrastructure case study
-├── project-3.html      # Production stack case study
-└── assets/
-    ├── style.css
-    └── diagrams/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml        # CI/CD pipeline
+├── content/
+│   ├── _index.md             # Home page
+│   └── projects/
+│       ├── vagrant-lab.md    # Project 1 case study
+│       ├── aws-infra.md      # Project 2 case study
+│       └── prod-stack.md     # Project 3 case study
+├── static/
+│   └── diagrams/             # Architecture diagram PNGs
+├── layouts/                  # Custom layout overrides (optional)
+├── themes/
+│   └── PaperMod/             # Git submodule
+└── hugo.toml
 ```
 
-### What each project page should have:
-1. **Problem statement** — What were you trying to build and why?
-2. **Architecture diagram** — The actual diagram from your docs folder
-3. **Key technical decisions** — 3-5 bullet points, each with a "because..."
-4. **What you learned** — Honest reflection, not marketing
-5. **GitHub link** — Obvious, prominent
-6. **Demo video or screenshot** — Proof it works
+### Hugo config (`hugo.toml`)
 
-### Domain and HTTPS:
-- Buy a cheap domain ($12/year). `yourname.cloud` or `yourname.dev` works well.
-- Point it at your EC2 Elastic IP
-- Get an SSL cert via Let's Encrypt + Certbot (free)
-- Your portfolio being served over HTTPS from your own server is itself a portfolio item
+```toml
+baseURL = "https://yourusername.github.io/"
+languageCode = "en-us"
+title = "Your Name | Cloud Engineer"
+theme = "PaperMod"
+
+[params]
+  description = "Cloud engineer building real infrastructure."
+  ShowReadingTime = true
+  ShowShareButtons = false
+
+[[params.socialIcons]]
+  name = "github"
+  url = "https://github.com/yourusername"
+
+[[params.socialIcons]]
+  name = "linkedin"
+  url = "https://linkedin.com/in/yourprofile"
+```
+
+### What each project page should have
+
+1. **Problem statement** — What were you trying to build and why?
+2. **Architecture diagram** — Embed the PNG from your docs folder
+3. **Key technical decisions** — 3–5 bullets, each with a "because..."
+4. **What you learned** — Honest reflection, not marketing
+5. **GitHub link** — Obvious and prominent
+6. **Demo video or screenshot** — Proof it works (Loom embed or GIF)
+
+### Custom domain and HTTPS
+
+- Buy a cheap domain (~$12/year). `yourname.cloud` or `yourname.dev` reads well.
+- Add a `CNAME` file to `static/` containing your domain
+- Point your DNS `CNAME` record at `yourusername.github.io`
+- GitHub Pages provisions the TLS cert automatically via Let's Encrypt
+
+### CI/CD concepts this pipeline introduces
+
+| Concept | What it means in practice |
+| ------- | ------------------------- |
+| Trigger | The event that starts the pipeline (push to main, pull request) |
+| Job | An isolated virtual machine that runs a sequence of steps |
+| Step | A single command or action within a job |
+| Artifact | Output from a build step (here: the `public/` folder Hugo generates) |
+| Conditional deploy | Build runs on every push; deploy only runs when merging to `main` |
+| Secret injection | `GITHUB_TOKEN` is injected by the runner — you never store credentials |
+
+When you interview, you should be able to draw this pipeline on a whiteboard and explain why build and deploy are separate concerns.
 
 ---
 
@@ -755,6 +919,7 @@ portfolio/
 Use this at the end of Week 12 to evaluate your readiness. Answer each question honestly. If you can't answer it fluently, spend a day going back to fix it.
 
 ### Linux & Systems Administration
+
 - [ ] Explain the difference between a process and a thread
 - [ ] Debug a service that fails to start (what commands do you run?)
 - [ ] Explain what happens when you run `ssh user@host`
@@ -762,6 +927,7 @@ Use this at the end of Week 12 to evaluate your readiness. Answer each question 
 - [ ] Explain inodes and why they matter
 
 ### Networking
+
 - [ ] Explain CIDR notation and calculate what `10.0.0.0/22` gives you
 - [ ] Trace the path of an HTTP request from browser to server
 - [ ] Explain the difference between a security group and a network ACL
@@ -769,6 +935,7 @@ Use this at the end of Week 12 to evaluate your readiness. Answer each question 
 - [ ] Describe what DNS resolution looks like step by step
 
 ### Cloud (AWS)
+
 - [ ] Explain the shared responsibility model with a specific example
 - [ ] Design a VPC for a 3-tier web application on a whiteboard
 - [ ] Explain how IAM roles are different from IAM users
@@ -776,6 +943,7 @@ Use this at the end of Week 12 to evaluate your readiness. Answer each question 
 - [ ] Explain what an S3 bucket policy does vs an IAM policy
 
 ### Infrastructure as Code (Terraform)
+
 - [ ] Explain what `terraform state` is and why remote state matters
 - [ ] Explain what happens if two people run `terraform apply` at the same time
 - [ ] Describe the difference between `terraform import` and `terraform apply`
@@ -783,6 +951,7 @@ Use this at the end of Week 12 to evaluate your readiness. Answer each question 
 - [ ] Explain a situation where `terraform destroy` would be dangerous
 
 ### Containers
+
 - [ ] Explain the difference between a Docker image and a container
 - [ ] Explain why you'd use multi-stage builds
 - [ ] Describe how container networking works in Docker Compose
@@ -790,13 +959,23 @@ Use this at the end of Week 12 to evaluate your readiness. Answer each question 
 - [ ] Explain how volumes differ from bind mounts
 
 ### Monitoring & Observability
+
 - [ ] Explain the four golden signals of monitoring
 - [ ] Write a PromQL query that shows the 95th percentile response time
 - [ ] Explain the difference between a counter and a gauge in Prometheus
 - [ ] Describe what an SLO is and give an example
 - [ ] Walk through your Grafana dashboard and explain every panel
 
+### CI/CD & GitHub Actions
+
+- [ ] Explain the difference between continuous integration and continuous delivery
+- [ ] Describe what happens in your Hugo pipeline step-by-step
+- [ ] Explain why the deploy step has an `if: github.ref == 'refs/heads/main'` condition
+- [ ] Describe how you would add a Terraform plan check to a CI pipeline
+- [ ] Explain what `GITHUB_TOKEN` is and why you don't need to create it yourself
+
 ### Soft Skills (Critical for Interviews)
+
 - [ ] Walk me through your portfolio architecture in 5 minutes
 - [ ] Describe a technical decision you made and the tradeoffs
 - [ ] Explain something that broke during this project and how you debugged it
@@ -828,6 +1007,7 @@ A few principles that separate people who finish this from people who don't:
 ## Recommended Resources
 
 ### Free
+
 - **Linux:** `man` pages, `tldr` (cleaner man pages), OverTheWire Bandit (gamified Linux)
 - **AWS:** AWS Skill Builder free tier, AWS documentation (better than most books)
 - **Terraform:** HashiCorp Learn (learn.hashicorp.com), official documentation
@@ -836,11 +1016,13 @@ A few principles that separate people who finish this from people who don't:
 - **Prometheus/Grafana:** Official docs + the "Robust Perception" blog
 
 ### Paid (worth it if you can afford it)
+
 - **Linux:** "The Linux Command Line" by William Shotts (~$15 used, free online)
 - **AWS:** "AWS Certified Solutions Architect" by Adrian Cantrill (~$40 — best AWS course)
 - **Terraform:** "Terraform: Up & Running" by Yevgeniy Brikman (~$35)
 
 ### Communities
+
 - Reddit: r/aws, r/devops, r/linuxadmin
 - Discord: DevOps Lounge, AWS Community
 - Twitter/X: Follow @kelseyhightower, @mitchellh (Terraform creator), @bridgetkromhout
@@ -851,4 +1033,4 @@ A few principles that separate people who finish this from people who don't:
 
 ---
 
-**Version 1.0 | April 2026**
+Version 1.0 | April 2026
